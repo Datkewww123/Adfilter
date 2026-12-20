@@ -1,6 +1,6 @@
-# Hướng dẫn Đăng tải lên Chrome Web Store & Kích hoạt AI Canary (v3.2.0)
+# Hướng dẫn Đăng tải lên Chrome Web Store & Kích hoạt AI Canary (v3.2.1)
 
-Tài liệu này tổng hợp đầy đủ **file cần nộp**, **bộ ảnh chuẩn pixel** và **nội dung tiếng Anh copy-paste sẵn** để nộp **AdFilter `v3.2.0`** lên Google Chrome Web Store mà không vướng lỗi xét duyệt.
+Tài liệu này tổng hợp đầy đủ **file cần nộp**, **bộ ảnh chuẩn pixel** và **nội dung tiếng Anh copy-paste sẵn** để nộp **AdFilter `v3.2.1`** lên Google Chrome Web Store mà không vướng lỗi xét duyệt.
 
 ---
 
@@ -8,7 +8,7 @@ Tài liệu này tổng hợp đầy đủ **file cần nộp**, **bộ ảnh ch
 
 ### Bước 1: Chuẩn bị gói `.zip` & Bộ ảnh (Đã tạo sẵn trong Repo)
 1. **File tiện ích tải lên Dashboard:**
-   - Upload đúng file: **`release/adfilter-chromium-v3.2.0.zip`** *(tuyệt đối không upload source code cả repo)*.
+   - Upload đúng file: **`release/adfilter-chromium-v3.2.1.zip`** *(tuyệt đối không upload source code cả repo)*.
 2. **Bộ ảnh chuẩn RGB 24-bit (không kênh Alpha — đúng chuẩn Google):**
    - **Store Icon (`128 × 128`):** `src/icons/icon128.png`
    - **Screenshot (`1280 × 800`):** `docs/store-assets/screenshot-1280x800.png`
@@ -43,9 +43,9 @@ Hãy copy nguyên văn từng đoạn tiếng Anh dưới đây dán vào đúng
 Block intrusive web advertisements, pop-ups, and page-covering ad overlays while allowing users to customize per-site content filtering rules locally in their browser.
 ```
 
-#### 2. Permission Justification — `Host permission (<all_urls>)`
+#### 2. Permission Justification — `Host permissions (http://*/*, https://*/*)`
 ```text
-Required to apply cosmetic element-hiding stylesheets, block intrusive pop-up/overlay scripts before page render, and run the user-initiated Element Picker tool across any website the user visits, while respecting the user's per-domain whitelist.
+Required strictly for HTTP and HTTPS web pages (local file:// URLs are excluded) to apply cosmetic element-hiding stylesheets, block intrusive pop-up/overlay scripts in the page context before render, and run the user-initiated Element Picker tool across websites the user visits, while respecting the user's per-domain whitelist. All scripts are bundled statically inside the extension package.
 ```
 
 #### 3. Permission Justification — `declarativeNetRequest`

@@ -1,5 +1,5 @@
 import { isSecurityWidgetElement } from '../../core/securityChallenge';
-import { disguise } from '../anti-detect';
+import { preserveFunctionMeta } from '../anti-detect';
 import { isGamblingMorphologyMatch } from '../gamblingMorphology';
 import { isSuspiciousUrl } from '../urlBlockRegistry';
 
@@ -129,7 +129,7 @@ export function installDomAppendShield(win: Window = window): () => void {
         }
         return origAppendChild.call(this, child) as T;
       };
-      disguise(
+      preserveFunctionMeta(
         patchedAppendChild as (...args: unknown[]) => unknown,
         origAppendChild as (...args: unknown[]) => unknown
       );
@@ -153,7 +153,7 @@ export function installDomAppendShield(win: Window = window): () => void {
         }
         return origInsertBefore.call(this, newNode, refNode) as T;
       };
-      disguise(
+      preserveFunctionMeta(
         patchedInsertBefore as (...args: unknown[]) => unknown,
         origInsertBefore as (...args: unknown[]) => unknown
       );
@@ -175,7 +175,7 @@ export function installDomAppendShield(win: Window = window): () => void {
         }
         return origAppend.apply(this, nodes);
       };
-      disguise(
+      preserveFunctionMeta(
         patchedAppend as (...args: unknown[]) => unknown,
         origAppend as (...args: unknown[]) => unknown
       );

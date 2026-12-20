@@ -1,6 +1,6 @@
 import { loadConfig, saveConfig } from '../storage/configStore';
 import { normalizeYouTubeAdMode, type YouTubeAdMode } from '../storage/config';
-import { defaultStealthConfig, STEALTH_CONFIG_KEY, type StealthConfig } from '../core/stealthConfig';
+import { defaultLayerConfig, LAYER_CONFIG_KEY, type LayerConfig } from '../core/stealthConfig';
 import { ext } from '../platform/api';
 import {
   CUSTOM_FILTERS_RAW_KEY,
@@ -37,14 +37,14 @@ const updateRemoteBtn = document.getElementById('updateRemoteFiltersBtn') as HTM
 const filterSyncStatusEl = document.getElementById('filterSyncStatus');
 const lastUpdatedLabelEl = document.getElementById('lastUpdatedLabel');
 
-async function getStealthConfig(): Promise<StealthConfig> {
-  const r = await ext.storage.local.get(STEALTH_CONFIG_KEY);
-  return { ...defaultStealthConfig, ...(r[STEALTH_CONFIG_KEY] ?? {}) };
+async function getLayerConfig(): Promise<LayerConfig> {
+  const r = await ext.storage.local.get(LAYER_CONFIG_KEY);
+  return { ...defaultLayerConfig, ...(r[LAYER_CONFIG_KEY] ?? {}) };
 }
 
-async function saveStealthConfig(patch: Partial<StealthConfig>): Promise<void> {
-  const cur = await getStealthConfig();
-  await ext.storage.local.set({ [STEALTH_CONFIG_KEY]: { ...cur, ...patch } });
+async function saveLayerConfig(patch: Partial<LayerConfig>): Promise<void> {
+  const cur = await getLayerConfig();
+  await ext.storage.local.set({ [LAYER_CONFIG_KEY]: { ...cur, ...patch } });
 }
 
 async function saveFilterListsPatch(patch: Partial<FilterListsConfig>): Promise<void> {
@@ -85,7 +85,7 @@ async function init(): Promise<void> {
   if (youtubeAdModeEl) youtubeAdModeEl.value = c.youtubeAdMode;
   renderYouTubeAdModeHint(c.youtubeAdMode);
 
-  const sc = await getStealthConfig();
+  const sc = await getLayerConfig();
   if (cosmetic) cosmetic.checked = sc.cosmeticEnabled;
   if (mask) mask.checked = sc.visualMaskEnabled;
   if (fallback) fallback.checked = sc.fastSeekFallback;
@@ -113,12 +113,12 @@ youtubeAdModeEl?.addEventListener('change', () => {
   const mode = normalizeYouTubeAdMode(youtubeAdModeEl.value);
   renderYouTubeAdModeHint(mode);
   void saveConfig({ youtubeAdMode: mode }).then(() =>
-    saveStealthConfig({ defuserEnabled: mode !== 'fast-skip' }),
+    saveLayerConfig({ defuserEnabled: mode !== 'fast-skip' }),
   );
 });
-cosmetic?.addEventListener('change', () => void saveStealthConfig({ cosmeticEnabled: cosmetic.checked }));
-mask?.addEventListener('change', () => void saveStealthConfig({ visualMaskEnabled: mask.checked }));
-fallback?.addEventListener('change', () => void saveStealthConfig({ fastSeekFallback: fallback.checked }));
+cosmetic?.addEventListener('change', () => void saveLayerConfig({ cosmeticEnabled: cosmetic.checked }));
+mask?.addEventListener('change', () => void saveLayerConfig({ visualMaskEnabled: mask.checked }));
+fallback?.addEventListener('change', () => void saveLayerConfig({ fastSeekFallback: fallback.checked }));
 
 filterGlobalEl?.addEventListener('change', () => void saveFilterListsPatch({ globalEnabled: filterGlobalEl.checked }));
 filterVietnamEl?.addEventListener('change', () => void saveFilterListsPatch({ vietnamEnabled: filterVietnamEl.checked }));

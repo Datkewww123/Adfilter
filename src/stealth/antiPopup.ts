@@ -1,4 +1,4 @@
-import { disguise } from './anti-detect';
+import { preserveFunctionMeta } from './anti-detect';
 import { isSuspiciousUrl } from './urlBlockRegistry';
 
 export { isSuspiciousUrl };
@@ -271,7 +271,7 @@ function installSyntheticAnchorTrap(
       return originalAnchorClick.call(this);
     };
 
-    disguise(
+    preserveFunctionMeta(
       patchedAnchorClick as (...args: unknown[]) => unknown,
       originalAnchorClick as (...args: unknown[]) => unknown
     );
@@ -310,7 +310,7 @@ function installSyntheticAnchorTrap(
       return origDispatch.call(this, event);
     };
 
-    disguise(
+    preserveFunctionMeta(
       patchedDispatch as (...args: unknown[]) => unknown,
       origDispatch as (...args: unknown[]) => unknown
     );
@@ -378,7 +378,7 @@ function installFormSubmitTrap(
     return origSubmit.call(this);
   };
 
-  disguise(
+  preserveFunctionMeta(
     patchedSubmit as (...args: unknown[]) => unknown,
     origSubmit as (...args: unknown[]) => unknown
   );
@@ -478,7 +478,7 @@ function installIframeContentWindowOpenGuard(
           hookInsertedNode(inserted);
           return inserted;
         };
-        disguise(
+        preserveFunctionMeta(
           patchedAppendChild as (...args: unknown[]) => unknown,
           origAppendChild as (...args: unknown[]) => unknown
         );
@@ -503,7 +503,7 @@ function installIframeContentWindowOpenGuard(
           hookInsertedNode(inserted);
           return inserted;
         };
-        disguise(
+        preserveFunctionMeta(
           patchedInsertBefore as (...args: unknown[]) => unknown,
           origInsertBefore as (...args: unknown[]) => unknown
         );
@@ -564,7 +564,7 @@ export function installAntiPopup(targetWindow: Window = window, options: AntiPop
       return origOpen.call(this || ownerWin, url, target, features);
     }
 
-    disguise(patchedOpen, origOpen);
+    preserveFunctionMeta(patchedOpen, origOpen);
     return patchedOpen;
   };
 

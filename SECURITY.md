@@ -3,7 +3,7 @@
 > Đối với chính sách quyền riêng tư song ngữ dùng cho Chrome Web Store / Firefox Add-ons, xem chi tiết tại **[PRIVACY.md](PRIVACY.md)**.
 
 ## 1. Phạm vi & Nguyên tắc Hoạt động
-AdFilter (`v3.2.0`) là tiện ích chặn quảng cáo và lọc nội dung mã nguồn mở cho Chromium và Firefox (Manifest V3). Toàn bộ cơ chế nhận diện, chặn mạng và ẩn quảng cáo của tiện ích chạy **100% cục bộ ngay trên trình duyệt của người dùng**.
+AdFilter (`v3.2.1`) là tiện ích chặn quảng cáo và lọc nội dung mã nguồn mở cho Chromium và Firefox (Manifest V3). Toàn bộ cơ chế nhận diện, chặn mạng và ẩn quảng cáo của tiện ích chạy **100% cục bộ ngay trên trình duyệt của người dùng**.
 
 ## 2. Cam kết về Quyền riêng tư & Dữ liệu Người dùng
 - **Không thu thập dữ liệu người dùng:** Gói tiện ích phát hành không đọc, lưu trữ từ xa hay gửi đi bất kỳ thông tin đăng nhập, mật khẩu, cookie, lịch sử duyệt web hay dữ liệu telemetry nào của người dùng.

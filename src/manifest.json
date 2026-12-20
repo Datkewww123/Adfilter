@@ -1,7 +1,10 @@
 {
   "manifest_version": 3,
   "name": "AdFilter",
-  "version": "3.2.0",
+  "short_name": "AdFilter",
+  "version": "3.2.1",
+  "minimum_chrome_version": "114",
+  "homepage_url": "https://github.com/Datkewww123/Adfilter",
   "description": "Lightweight Manifest V3 ad blocker and content filter for cleaner web browsing and video streaming.",
   "icons": {
     "16": "icons/icon16.png",
@@ -9,12 +12,16 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none';"
+  },
   "permissions": [
     "storage",
     "declarativeNetRequest"
   ],
   "host_permissions": [
-    "<all_urls>"
+    "http://*/*",
+    "https://*/*"
   ],
   "declarative_net_request": {
     "rule_resources": [
@@ -42,8 +49,16 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["resources/*"],
-      "matches": ["<all_urls>"]
+      "resources": [
+        "resources/1x1.gif",
+        "resources/noop.css",
+        "resources/noop.html",
+        "resources/noop.js"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
     }
   ],
   "background": {
@@ -62,7 +77,10 @@
       "world": "MAIN"
     },
     {
-      "matches": ["<all_urls>"],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
       "exclude_matches": [
         "*://challenges.cloudflare.com/*",
         "*://*.challenges.cloudflare.com/*",
@@ -110,7 +128,10 @@
       "run_at": "document_start"
     },
     {
-      "matches": ["<all_urls>"],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
       "exclude_matches": [
         "*://challenges.cloudflare.com/*",
         "*://*.challenges.cloudflare.com/*",

@@ -8,17 +8,15 @@ export interface Config {
   dryRun: boolean;
   maxSpeed: number;
   allowSeek: boolean;
-  telemetry: boolean;
   youtubeAdMode: YouTubeAdMode;
 }
 
-/** Mặc định tối ưu chuẩn v3.1.3: can thiệp ngay (dry-run tắt), tua nhanh 16x, cho phép seek, Chế độ Tải nhanh YouTube (<1s, tránh phạt SABR 4–10s). */
+/** Mặc định tối ưu: can thiệp ngay (dry-run tắt), tua nhanh 16x, cho phép seek, Chế độ Tải nhanh (<1s). */
 export const defaultConfig: Config = {
   enabled: true,
   dryRun: false,
   maxSpeed: 16,
   allowSeek: true,
-  telemetry: false,
   youtubeAdMode: 'fast-skip',
 };
 
@@ -70,7 +68,6 @@ export function normalizeConfig(raw: unknown): Config {
         ? clamp(speed, 1, 16)
         : defaultConfig.maxSpeed,
     allowSeek: bool('allowSeek', defaultConfig.allowSeek),
-    telemetry: bool('telemetry', defaultConfig.telemetry),
     youtubeAdMode: normalizeYouTubeAdMode(r.youtubeAdMode),
   };
 }

@@ -1,4 +1,4 @@
-import { disguise } from '../anti-detect';
+import { preserveFunctionMeta } from '../anti-detect';
 import { registerDynamicBlockedUrlPattern } from '../urlBlockRegistry';
 import type { EventListenerRule, ScriptletHandler } from './types';
 
@@ -203,7 +203,10 @@ export function addEventListenerDefuserScriptlet(
     return originalAdd.call(this, type, listener, options);
   };
 
-  disguise(patchedAdd as (...args: unknown[]) => unknown, originalAdd as (...args: unknown[]) => unknown);
+  preserveFunctionMeta(
+    patchedAdd as (...args: unknown[]) => unknown,
+    originalAdd as (...args: unknown[]) => unknown,
+  );
   proto.addEventListener = patchedAdd;
   store[AELD_PATCHED_SYMBOL] = true;
 }

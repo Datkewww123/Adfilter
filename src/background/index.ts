@@ -6,7 +6,7 @@ import { installPopunderTabGuard } from './popunderTabGuard';
 
 const DAILY_REFRESH_MS = 24 * 60 * 60 * 1000;
 
-console.log('[AdFilter Background] 🚀 Service Worker đã nạp và bắt đầu lắng nghe!');
+log.info('Service Worker initialized');
 installPopunderTabGuard();
 
 async function bootstrapFilters(forceRemote = false): Promise<void> {
@@ -20,7 +20,7 @@ async function bootstrapFilters(forceRemote = false): Promise<void> {
 }
 
 ext.runtime.onInstalled?.addListener?.(() => {
-  void bootstrapFilters(true);
+  void bootstrapFilters(false);
 });
 
 ext.runtime.onStartup?.addListener?.(() => {
@@ -28,7 +28,7 @@ ext.runtime.onStartup?.addListener?.(() => {
 });
 
 ext.runtime.onMessage.addListener((raw: unknown, sender, sendResponse) => {
-  console.log('[AdFilter Background] 📩 Nhận được message:', raw, 'từ tab:', sender.tab?.id);
+  log.info('Message received:', raw, 'tab:', sender.tab?.id);
 
   if (!isMsg(raw)) {
     log.warn('Background tin nhắn không hợp lệ theo isMsg:', raw);
@@ -48,7 +48,7 @@ ext.runtime.onMessage.addListener((raw: unknown, sender, sendResponse) => {
       log.warn('Background sender.tab.id không tồn tại!');
       return false;
     }
-    console.log(`[AdFilter Background] 💾 Lưu status tab:${tabId} vào storage:`, raw.status);
+    log.info(`Save status tab:${tabId}`, raw.status);
     void ext.storage.session.set({ [statusKey(tabId)]: raw.status });
     return false; // Kết thúc nhánh STATUS_UPDATE
   }
@@ -61,7 +61,7 @@ ext.runtime.onMessage.addListener((raw: unknown, sender, sendResponse) => {
   if (raw.kind === 'GET_STATUS') {
     const key = statusKey(raw.tabId);
     void ext.storage.session.get(key).then((r) => {
-      console.log(`[AdFilter Background] 📤 Trả lời GET_STATUS cho tab:${raw.tabId}:`, r[key] ?? null);
+      log.info(`Reply GET_STATUS tab:${raw.tabId}`, r[key] ?? null);
       sendResponse(r[key] ?? null);
     });
     return true; // Giữ kênh để trả lời bất đồng bộ
@@ -71,6 +71,6 @@ ext.runtime.onMessage.addListener((raw: unknown, sender, sendResponse) => {
 });
 
 ext.tabs.onRemoved.addListener((tabId) => {
-  console.log(`[AdFilter Background] 🗑️ Tab ${tabId} bị đóng, xóa khỏi storage`);
+  log.info(`Tab ${tabId} closed`);
   void ext.storage.session.remove(statusKey(tabId));
 });

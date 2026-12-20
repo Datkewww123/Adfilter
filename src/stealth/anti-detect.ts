@@ -1,10 +1,8 @@
 /**
- * Anti-Detection — Che giấu các dấu vết can thiệp API.
- * Đảm bảo các hàm bẫy (fetch, JSON.parse, XHR) khi bị YouTube kiểm tra
- * bằng .toString(), .name, .length đều trông giống hệt hàm gốc của trình duyệt.
+ * Giữ nguyên metadata chuẩn của hàm trình duyệt (.toString, .name, .length)
+ * trên các hàm wrapper để đảm bảo tương thích với các framework của trang web.
  */
-
-export function disguise<T extends (...args: any[]) => any>(
+export function preserveFunctionMeta<T extends (...args: any[]) => any>(
   wrapped: T,
   original: T,
 ): T {

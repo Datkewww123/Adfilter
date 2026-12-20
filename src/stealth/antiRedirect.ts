@@ -1,4 +1,4 @@
-import { disguise } from './anti-detect';
+import { preserveFunctionMeta } from './anti-detect';
 import { isRecentPlayerInteraction, isSuspiciousUrl } from './antiPopup';
 
 export function isSameOriginUrl(url: string, win: Window = window): boolean {
@@ -44,8 +44,8 @@ export function installAntiRedirect(win: Window = window): () => void {
   }
 
   try {
-    disguise(safeAssign, originalAssign);
-    disguise(safeReplace, originalReplace);
+    preserveFunctionMeta(safeAssign, originalAssign);
+    preserveFunctionMeta(safeReplace, originalReplace);
 
     win.location.assign = safeAssign;
     patchedAssign = win.location.assign === safeAssign;

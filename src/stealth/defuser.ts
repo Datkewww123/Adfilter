@@ -15,10 +15,12 @@ import {
   getRuntimeYouTubeAdMode,
   purge as purgeAdPayload,
 } from './interceptor';
-import { disguise } from './anti-detect';
+import { preserveFunctionMeta } from './anti-detect';
 import { releaseScrollLockIfSafe } from './scrollLock';
 import { installPauseGuard, isRecentUserPauseGesture } from './pauseGuard';
 import { isWatchPlayerVideo, isYouTubeLivePlayer } from '../core/autoplayGuard';
+
+declare const __DEV__: boolean | undefined;
 
 // Chỉ kích hoạt trên môi trường YouTube thật, không chạy trên fake-youtube của E2E test
 const isLocalTest =
@@ -174,7 +176,10 @@ if (!isLocalTest) {
     }
     return origDefine(obj, prop, desc);
   };
-  Object.defineProperty = disguise(patchedDefine as typeof Object.defineProperty, origDefine);
+  Object.defineProperty = preserveFunctionMeta(
+    patchedDefine as typeof Object.defineProperty,
+    origDefine,
+  );
 
   // ─── Bẫy 1: JSON.parse có ngụy trang (fast-path bỏ qua JSON không chứa tín hiệu ad) ─
   function patchedJSONParse(text: string, reviver?: (this: any, key: string, value: any) => any) {
@@ -189,7 +194,7 @@ if (!isLocalTest) {
     }
     return result;
   }
-  JSON.parse = disguise(patchedJSONParse as typeof JSON.parse, origJSONParse);
+  JSON.parse = preserveFunctionMeta(patchedJSONParse as typeof JSON.parse, origJSONParse);
 
   // ─── Bẫy 2: ytInitialPlayerResponse ──────────────────────────────────────────
   let _playerResponse: unknown = undefined;
@@ -363,7 +368,7 @@ if (!isLocalTest) {
     return !!target?.closest('#movie_player, .html5-video-player');
   }
 
-  function initStealthMonitors(): void {
+  function initOverlayMonitors(): void {
     removeInterruptionPopups();
 
     const target = document.body || document.documentElement;
@@ -419,8 +424,11 @@ if (!isLocalTest) {
     );
   }
 
-  /** Log chẩn đoán — mở F12 → Console, lọc "[AdFilter debug]". */
+  const IS_DEV_RUNTIME = typeof __DEV__ === 'undefined' || __DEV__ === true;
+
+  /** Log chẩn đoán — chỉ kích hoạt ở bản dev (--dev). */
   function dbg(event: string, video?: HTMLVideoElement | null, extra?: Record<string, unknown>): void {
+    if (!IS_DEV_RUNTIME) return;
     try {
       const player = getPlayer(video);
       console.log('[AdFilter debug]', event, {
@@ -668,8 +676,8 @@ if (!isLocalTest) {
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initStealthMonitors);
+    document.addEventListener('DOMContentLoaded', initOverlayMonitors);
   } else {
-    initStealthMonitors();
+    initOverlayMonitors();
   }
 }
