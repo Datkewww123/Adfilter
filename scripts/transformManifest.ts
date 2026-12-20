@@ -18,7 +18,7 @@ export interface Manifest {
   [key: string]: unknown;
 }
 
-export const GECKO_ID = 'adfilter-local@example.com';
+export const GECKO_ID = 'adfilter@datkewww123.github.io';
 
 export function transformManifest(base: Manifest, opts: BuildOptions): Manifest {
   const m = structuredClone(base);

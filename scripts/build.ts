@@ -34,7 +34,8 @@ async function build() {
     format: 'esm',
     target: 'es2022',
     sourcemap: dev,
-    define: { __E2E__: String(dev) },
+    legalComments: 'none',
+    define: { __E2E__: String(dev), __DEV__: String(dev) },
   });
 
   // 2. Chuyển đổi và ghi Manifest theo target
@@ -82,6 +83,12 @@ async function build() {
     for (const entry of await fs.readdir(out)) {
       if (entry.endsWith('.map')) {
         await fs.unlink(`${out}/${entry}`);
+      } else if (entry.endsWith('.js')) {
+        const jsPath = `${out}/${entry}`;
+        const rawJs = await fs.readFile(jsPath, 'utf8');
+        // Xóa dòng ghi chú đường dẫn nội bộ của esbuild (// src/...) nhưng giữ nguyên 100% mã nguồn dễ đọc (không obfuscate)
+        const cleanedJs = rawJs.replace(/^\s*\/\/\s*src\/[^\r\n]*\r?\n/gm, '');
+        await fs.writeFile(jsPath, cleanedJs, 'utf8');
       }
     }
   }

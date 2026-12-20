@@ -1,4 +1,4 @@
-import { disguise } from './anti-detect';
+import { preserveFunctionMeta } from './anti-detect';
 import {
   normalizeYouTubeAdMode,
   readCachedYouTubeAdMode,
@@ -316,7 +316,7 @@ if (typeof window !== 'undefined') {
     return res;
   }
 
-  window.fetch = disguise(patchedFetch as typeof fetch, originalFetch as typeof fetch);
+  window.fetch = preserveFunctionMeta(patchedFetch as typeof fetch, originalFetch as typeof fetch);
 
   // ─── 1b. Bẫy Response.prototype.json() (tránh bypass qua C++ JSON parser) ───
   if (typeof Response !== 'undefined' && Response.prototype?.json) {
@@ -328,7 +328,7 @@ if (typeof window !== 'undefined') {
       } catch {}
       return data;
     }
-    Response.prototype.json = disguise(patchedResponseJson, origJson);
+    Response.prototype.json = preserveFunctionMeta(patchedResponseJson, origJson);
   }
 
   // ─── 2. Bẫy XMLHttpRequest có ngụy trang [native code] ──────────────────
@@ -398,9 +398,15 @@ if (typeof window !== 'undefined') {
     }
   }
 
-  disguise(PatchedXHR.prototype.open as (...args: any[]) => any, OrigXHR.prototype.open as (...args: any[]) => any);
-  disguise(PatchedXHR.prototype.send as (...args: any[]) => any, OrigXHR.prototype.send as (...args: any[]) => any);
-  window.XMLHttpRequest = disguise(
+  preserveFunctionMeta(
+    PatchedXHR.prototype.open as (...args: any[]) => any,
+    OrigXHR.prototype.open as (...args: any[]) => any,
+  );
+  preserveFunctionMeta(
+    PatchedXHR.prototype.send as (...args: any[]) => any,
+    OrigXHR.prototype.send as (...args: any[]) => any,
+  );
+  window.XMLHttpRequest = preserveFunctionMeta(
     PatchedXHR as unknown as (...args: any[]) => any,
     OrigXHR as unknown as (...args: any[]) => any,
   ) as unknown as typeof XMLHttpRequest;

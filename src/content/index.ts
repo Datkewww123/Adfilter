@@ -20,7 +20,6 @@ import { CONFIG_KEY, loadConfig, saveConfig } from '../storage/configStore';
 import { Actuator } from './actuator';
 import { extractSignals } from './extractSignals';
 import { PlayerObserver } from './playerObserver';
-import { Recorder } from './recorder';
 import { getActiveVideo, getSkipButton, SEL } from './selectors';
 import { isStuck } from '../core/playbackGuard';
 import {
@@ -51,7 +50,6 @@ let lastSignals: Signals | null = null;
 let lastSoughtDuration: number | null = null;
 let lastCurrentTime = 0;
 
-const recorder = new Recorder();
 const actuator = new Actuator({
   getVideo: () => getActiveVideo(document),
   clickSkip: () => {

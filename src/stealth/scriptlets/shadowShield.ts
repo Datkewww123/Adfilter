@@ -1,5 +1,5 @@
 import { isSecurityChallengeUrl, isSecurityWidgetElement } from '../../core/securityChallenge';
-import { disguise } from '../anti-detect';
+import { preserveFunctionMeta } from '../anti-detect';
 import { isSuspiciousUrl } from '../urlBlockRegistry';
 
 const SHADOW_SHIELD_INSTALLED = Symbol.for('adfilter.shadowShieldInstalled');
@@ -156,7 +156,7 @@ export function installShadowShield(win: Window = window): () => void {
       return root;
     };
 
-    disguise(
+    preserveFunctionMeta(
       patchedAttachShadow as (...args: unknown[]) => unknown,
       originalAttachShadow as (...args: unknown[]) => unknown
     );

@@ -1,7 +1,7 @@
 # Privacy Policy — AdFilter Browser Extension
 
 **Effective Date:** November 26, 2026  
-**Current Version:** `v3.2.0`
+**Current Version:** `v3.2.1`
 
 ## 1. Summary (English — For Chrome Web Store Review)
 

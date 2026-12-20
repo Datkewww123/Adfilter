@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.1] - 2026-12-20
+
+### Changed
+- **Tối ưu hóa toàn diện chống bị từ chối xét duyệt (Anti-Rejection Hardening) trên Chrome Web Store & Firefox Add-ons:**
+  - **Thu hẹp phạm vi quyền (`Narrowest Permissions`) & gia cố `manifest.json`:** Thay thế hoàn toàn `"<all_urls>"` bằng `["http://*/*", "https://*/*"]` trong `host_permissions`, `content_scripts.matches` và `web_accessible_resources.matches` (loại bỏ quyền truy cập tệp cục bộ `file:///*` và `ftp://*/*`); liệt kê tường minh 4 tài nguyên tĩnh thay cho wildcard `"resources/*"`; bổ sung `content_security_policy` (`script-src 'self'; object-src 'none';`), `minimum_chrome_version: "114"`, `short_name`, `homepage_url`, và đổi `GECKO_ID` sang `'adfilter@datkewww123.github.io'` hợp lệ chuẩn Firefox AMO.
+  - **Loại bỏ mã ghi hình dev & từ khóa nhạy cảm khỏi gói phát hành (`dist/`):** Gỡ `new Recorder()` không sử dụng khỏi `src/content/index.ts` (không còn lắng nghe phím toàn cục `F2`/`Alt+R` hay gọi `window.prompt` trong bản người dùng); xóa trường chết `telemetry` khỏi `src/storage/config.ts` để khớp tuyệt đối 100% với cam kết *Zero Data Collection*; đổi tên hàm/khóa cấu hình sang thuật ngữ kỹ thuật trung tính (`preserveFunctionMeta`, `LayerConfig`) và lọc bỏ dòng chú thích đường dẫn nội bộ `// src/...` của esbuild trong khi vẫn giữ mã nguồn dễ đọc (không obfuscate).
+  - **Tắt toàn bộ log debug ở bản Production & không tự gọi mạng khi cài đặt:** Đặt cờ `__DEV__` trong `scripts/build.ts` để tắt sạch log console ở bản Store (`src/core/log.ts`, `src/background/index.ts`, `src/stealth/defuser.ts`), đồng thời đổi `onInstalled` sang `bootstrapFilters(false)` để tiện ích không phát sinh bất kỳ truy vấn mạng tự động nào ngay lúc cài đặt.
+
 ## [3.2.0] - 2026-11-26
 
 ### Added

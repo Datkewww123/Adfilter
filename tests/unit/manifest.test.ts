@@ -14,7 +14,7 @@ const manifest = JSON.parse(readFileSync('src/manifest.json', 'utf8')) as {
 };
 
 const ALLOWED_PERMISSIONS = ['storage', 'declarativeNetRequest'];
-const ALLOWED_HOSTS = ['<all_urls>'];
+const ALLOWED_HOSTS = ['http://*/*', 'https://*/*'];
 
 describe('manifest: không phình quyền & cấu hình hợp lệ', () => {
   it('chỉ dùng các permission đã được duyệt', () => {
@@ -82,5 +82,27 @@ describe('manifest: không phình quyền & cấu hình hợp lệ', () => {
     expect(ytDefuser?.run_at).toBe('document_start');
     expect(ytContent?.run_at).toBe('document_start');
     expect(ytContent?.css).toContain('cosmetic.css');
+  });
+
+  it('tuân thủ chuẩn chống từ chối Chrome Web Store: không xin file:// (<all_urls>), có CSP chặt và liệt kê tường minh web_accessible_resources', () => {
+    const fullManifest = JSON.parse(readFileSync('src/manifest.json', 'utf8')) as {
+      host_permissions: string[];
+      minimum_chrome_version?: string;
+      content_security_policy?: { extension_pages?: string };
+      web_accessible_resources?: Array<{ resources: string[]; matches: string[] }>;
+      content_scripts: Array<{ matches: string[] }>;
+    };
+    expect(fullManifest.host_permissions).not.toContain('<all_urls>');
+    expect(fullManifest.minimum_chrome_version).toBe('114');
+    expect(fullManifest.content_security_policy?.extension_pages).toBe(
+      "script-src 'self'; object-src 'none';",
+    );
+    for (const war of fullManifest.web_accessible_resources ?? []) {
+      expect(war.matches).not.toContain('<all_urls>');
+      expect(war.resources).not.toContain('resources/*');
+    }
+    for (const cs of fullManifest.content_scripts) {
+      expect(cs.matches).not.toContain('<all_urls>');
+    }
   });
 });

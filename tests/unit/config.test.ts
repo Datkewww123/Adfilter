@@ -6,7 +6,6 @@ describe('defaultConfig', () => {
     expect(defaultConfig.dryRun).toBe(false);
     expect(defaultConfig.allowSeek).toBe(true);
     expect(defaultConfig.maxSpeed).toBe(16);
-    expect(defaultConfig.telemetry).toBe(false);
     expect(defaultConfig.youtubeAdMode).toBe('fast-skip');
   });
 });
@@ -22,7 +21,6 @@ describe('normalizeConfig', () => {
       dryRun: true,
       maxSpeed: 8,
       allowSeek: false,
-      telemetry: true,
       youtubeAdMode: 'strict-defuser' as const,
     };
     expect(normalizeConfig(v)).toEqual(v);
