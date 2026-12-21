@@ -19,7 +19,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.sha }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm --dir server typecheck
+      - run: pnpm --dir server test
+      - run: pnpm eval --min-precision=0.9 --min-recall=0.9
+
   deploy:
+    needs: [verify]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: production

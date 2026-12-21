@@ -41,7 +41,7 @@ Hệ thống phân chia thành **4 vùng tin cậy (Trust Zones)** rõ rệt:
    - Ngay cả khi bật, [`src/core/telemetry.ts`](../src/core/telemetry.ts) và schema Zod trên Server ([`server/src/schema.ts`](../server/src/schema.ts)) chỉ chấp nhận danh sách trắng (whitelist) các trường số học và enum trạng thái; tuyệt đối không bao giờ đọc hay gửi URL, video ID, tiêu đề video hay định danh người dùng.
 4. **Vùng Hạ tầng Đám mây Đóng Cổng (Zero-Inbound Cloud Boundary):**
    - Máy chủ EC2 nằm trong Security Group **không mở bất kỳ cổng chiều vào nào** từ Internet (kể cả cổng 22 SSH hay cổng 3000 API).
-   - Mọi truy cập từ máy cá nhân vào API (`localhost:3000`) và Grafana (`localhost:3001`) đều đi qua đường hầm mã hóa **AWS SSM Port Forwarding** được xác thực bằng IAM.
+   - Mọi truy cập từ máy cá nhân vào API (`localhost:3000`) và Grafana (`localhost:3001`) đều đi qua đường hầm mã hóa **AWS SSM Port Forwarding** được xác thực bằng IAM. *(Thiết kế này phục vụ telemetry cá nhân và demo; nếu mở rộng cho nhiều người dùng công khai thì cần đặt endpoint HTTPS phía sau ALB hoặc reverse proxy).*
    - GitHub Actions xác thực với AWS bằng **OIDC ngắn hạn**, không lưu trữ bất kỳ khóa truy cập dài hạn nào.
 
 ---

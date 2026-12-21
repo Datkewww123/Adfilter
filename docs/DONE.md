@@ -59,7 +59,7 @@ Tài liệu này đối chiếu từng tiêu chí hoàn thành (Definition of Do
 | :--- | :---: | :--- |
 | Bộ dò cấu trúc Canary (`POST /canary`) và chỉ số Prometheus (`adfilter_canary_ok`) | ✅ Đạt | [`canary/evaluate.ts`](../canary/evaluate.ts), [`canary/check.ts`](../canary/check.ts), [`docs/notes/canary.md`](notes/canary.md) |
 | Dashboard Grafana & Quy tắc cảnh báo tự động bắn webhook tới `/alert-hook` | ✅ Đạt | [`docker/grafana/provisioning/`](../docker/grafana/provisioning/), [`server/src/app.ts`](../server/src/app.ts) |
-| Hoàn thành 2 cuộc diễn tập Chaos Engineering kèm số đo MTTD (`~40–45s`) | ✅ Đạt | [`scripts/drill-broken-dom.ts`](../scripts/drill-broken-dom.ts), [`scripts/drill-circuit-breaker.ts`](../scripts/drill-circuit-breaker.ts), [`docs/notes/chaos-drill-01.md`](notes/chaos-drill-01.md), [`docs/notes/chaos-drill-02.md`](notes/chaos-drill-02.md) |
+| Hoàn thành 2 cuộc diễn tập Chaos Engineering kèm số đo MTTD (Drill 01: `18.5s`; Drill 02: xác minh quy tắc cảnh báo lỗi tuyệt đối) | ✅ Đạt | [`scripts/drill-broken-dom.ts`](../scripts/drill-broken-dom.ts), [`scripts/drill-circuit-breaker.ts`](../scripts/drill-circuit-breaker.ts), [`docs/notes/chaos-drill-01.md`](notes/chaos-drill-01.md), [`docs/notes/chaos-drill-02.md`](notes/chaos-drill-02.md) |
 
 ---
 
@@ -69,5 +69,5 @@ Tài liệu này đối chiếu từng tiêu chí hoàn thành (Definition of Do
 | :--- | :---: | :--- |
 | Tài liệu kiến trúc (`ARCHITECTURE.md`) và đủ **7 bản ghi quyết định thiết kế (`ADR 0001 – 0007`)** | ✅ Đạt | [`docs/ARCHITECTURE.md`](ARCHITECTURE.md), [`docs/decisions/`](decisions/) |
 | Runbook xử lý sự cố tổng hợp (`RUNBOOK.md`) và hướng dẫn xoay mật khẩu | ✅ Đạt | [`docs/RUNBOOK.md`](RUNBOOK.md) |
-| Kịch bản Demo 3 phút (`DEMO.md`), Case Study (`CASE-STUDY.md`) và Chuẩn bị phỏng vấn (`interview-prep.md`) | ✅ Đạt | [`docs/DEMO.md`](DEMO.md), [`docs/CASE-STUDY.md`](CASE-STUDY.md), [`docs/notes/interview-prep.md`](notes/interview-prep.md) |
+| Kịch bản Demo 3 phút (`DEMO.md`) và Case Study (`CASE-STUDY.md`) | ✅ Đạt | [`docs/DEMO.md`](DEMO.md), [`docs/CASE-STUDY.md`](CASE-STUDY.md) |
 | Rà soát kho Git: không chứa `.env`, `terraform.tfvars`, `backend.hcl`, `*.tfstate`, không lộ URL/tiêu đề trong fixtures | ✅ Đạt | Kiểm tra bằng `git ls-files` và [`scripts/check-fixtures.ts`](../scripts/check-fixtures.ts) (`0` file nhạy cảm bị theo dõi) |

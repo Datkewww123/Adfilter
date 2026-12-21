@@ -1,3 +1,8 @@
+output "vpc_id" {
+  description = "ID cua VPC rieng cho he thong AdFilter"
+  value       = aws_vpc.main.id
+}
+
 output "instance_id" {
   description = "ID cua EC2 instance chay server AdFilter"
   value       = aws_instance.app.id
