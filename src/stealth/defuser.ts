@@ -18,6 +18,7 @@ import {
 import { preserveFunctionMeta } from './anti-detect';
 import { releaseScrollLockIfSafe } from './scrollLock';
 import { installPauseGuard, isRecentUserPauseGesture } from './pauseGuard';
+import { installAdClickGuard, YT_GUARD_STATE_MSG_TYPE } from './adClickGuard';
 import { isWatchPlayerVideo, isYouTubeLivePlayer } from '../core/autoplayGuard';
 
 declare const __DEV__: boolean | undefined;
@@ -33,8 +34,19 @@ if (!isLocalTest) {
     (window as any).google_ad_status = 1;
   } catch {}
 
-  // ─── Bẫy 0: Theo dõi cử chỉ Play/Pause thật của người dùng (không can thiệp pause()) ───
+  // ─── Bẫy 0: Theo dõi cử chỉ Play/Pause thật & Chặn click nhầm mở trang QC lúc màn đen ───
   installPauseGuard(window);
+  let _mainWorldGuardEnabled = true;
+  try {
+    window.addEventListener('message', (event: MessageEvent) => {
+      if (event.source !== window) return;
+      const data = event.data as { type?: unknown; active?: unknown } | null | undefined;
+      if (data && data.type === YT_GUARD_STATE_MSG_TYPE && typeof data.active === 'boolean') {
+        _mainWorldGuardEnabled = data.active;
+      }
+    });
+  } catch {}
+  installAdClickGuard(window, { isEnabled: () => _mainWorldGuardEnabled });
 
   // Throttle chống spam: chỉ gửi 1 tín hiệu AD_DEFUSED tối đa mỗi 2 giây
   let _lastDefusedAt = 0;

@@ -31,6 +31,7 @@ import {
 } from '../core/classifier';
 import { removeMask } from '../stealth/visual-mask';
 import { onAdStart, onAdEnd, onSeekExecuted, runHealthCheck } from '../stealth/pipeline';
+import { installAdClickGuard, YT_GUARD_STATE_MSG_TYPE } from '../stealth/adClickGuard';
 import { MIN_READY_STATE } from '../core/autoplayGuard';
 
 let obs: AdObservation | null = null;
@@ -90,6 +91,10 @@ function syncMainWorldAdMode(mode: YouTubeAdMode): void {
     const origin =
       window.location?.origin && window.location.origin !== 'null' ? window.location.origin : '*';
     window.postMessage({ type: YT_AD_MODE_MSG_TYPE, mode }, origin);
+    window.postMessage(
+      { type: YT_GUARD_STATE_MSG_TYPE, active: Boolean(cfg.enabled && !cfg.dryRun) },
+      origin,
+    );
   } catch {}
 }
 
@@ -133,6 +138,9 @@ window.addEventListener('keydown', (e) => {
 // ---------------------------------------------------------------------------
 
 let _ctxDead = false;
+const removeIsolatedAdClickGuard = installAdClickGuard(window, {
+  isEnabled: () => !_ctxDead && cfg.enabled && !cfg.dryRun,
+});
 
 const onAdMediaReady = (e: Event): void => {
   if (_ctxDead || !cfg.enabled || cfg.dryRun) return;
@@ -155,6 +163,7 @@ document.addEventListener('loadeddata', onAdMediaReady, true);
 function teardown(): void {
   if (_ctxDead) return;
   _ctxDead = true;
+  removeIsolatedAdClickGuard();
   document.removeEventListener('loadedmetadata', onAdMediaReady, true);
   document.removeEventListener('durationchange', onAdMediaReady, true);
   document.removeEventListener('loadeddata', onAdMediaReady, true);

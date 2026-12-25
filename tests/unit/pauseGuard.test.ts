@@ -97,4 +97,32 @@ describe('PauseGuard (chỉ theo dõi cử chỉ người dùng)', () => {
     });
     expect(isRecentUserPauseGesture()).toBe(true);
   });
+
+  it('KHÔNG ghi nhận cử chỉ pause khi người dùng lỡ click vào màn hình đen lúc đang .ad-showing', () => {
+    installPauseGuard(fakeWindow);
+    const pointerCall = fakeWindow.addEventListener.mock.calls.find(
+      (c: unknown[]) => c[0] === 'pointerdown',
+    );
+    const onPointerDown = pointerCall[1] as (e: any) => void;
+
+    const fakeVideo = { paused: false, currentTime: 14.9 };
+    const fakeAdPlayer = {
+      classList: {
+        contains: (cls: string) => cls === 'ad-showing',
+      },
+      querySelector: () => fakeVideo,
+    };
+
+    onPointerDown({
+      isTrusted: true,
+      target: {
+        tagName: 'DIV',
+        closest: (selector: string) => {
+          if (selector.includes('#movie_player')) return fakeAdPlayer;
+          return null;
+        },
+      },
+    });
+    expect(isRecentUserPauseGesture()).toBe(false);
+  });
 });

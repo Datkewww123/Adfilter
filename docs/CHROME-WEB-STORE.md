@@ -1,6 +1,6 @@
-# Hướng dẫn Đăng tải lên Chrome Web Store & Kích hoạt AI Canary (v3.2.1)
+# Hướng dẫn Đăng tải lên Chrome Web Store & Kích hoạt AI Canary (v3.2.2)
 
-Tài liệu này tổng hợp đầy đủ **file cần nộp**, **bộ ảnh chuẩn pixel** và **nội dung tiếng Anh copy-paste sẵn** để nộp **AdFilter `v3.2.1`** lên Google Chrome Web Store mà không vướng lỗi xét duyệt.
+Tài liệu này tổng hợp đầy đủ **file cần nộp**, **bộ ảnh chuẩn pixel** và **nội dung tiếng Anh copy-paste sẵn** để nộp **AdFilter `v3.2.2`** lên Google Chrome Web Store mà không vướng lỗi xét duyệt.
 
 ---
 
@@ -8,7 +8,7 @@ Tài liệu này tổng hợp đầy đủ **file cần nộp**, **bộ ảnh ch
 
 ### Bước 1: Chuẩn bị gói `.zip` & Bộ ảnh (Đã tạo sẵn trong Repo)
 1. **File tiện ích tải lên Dashboard:**
-   - Upload đúng file: **`release/adfilter-chromium-v3.2.1.zip`** *(tuyệt đối không upload source code cả repo)*.
+   - Upload đúng file: **`release/adfilter-chromium-v3.2.2.zip`** *(tuyệt đối không upload source code cả repo)*.
 2. **Bộ ảnh chuẩn RGB 24-bit (không kênh Alpha — đúng chuẩn Google):**
    - **Store Icon (`128 × 128`):** `src/icons/icon128.png`
    - **Screenshot (`1280 × 800`):** `docs/store-assets/screenshot-1280x800.png`

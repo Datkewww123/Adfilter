@@ -55,8 +55,18 @@ export function applyMask(): void {
       height: '100%',
       backgroundColor: '#0f0f0f',
       zIndex: '9999',
-      pointerEvents: 'none', // KHÔNG block click — chỉ che hình ảnh QC
+      cursor: 'default',
+      pointerEvents: 'auto', // Chắn click xuyên thấu xuống vùng Click-Through quảng cáo bên dưới
     });
+    const absorbAdMaskEvent = (e: Event): void => {
+      if (e.isTrusted === false) return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+    };
+    for (const evt of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'auxclick']) {
+      mask.addEventListener(evt, absorbAdMaskEvent, true);
+    }
   }
   if (!mask.isConnected || mask.parentElement !== player) {
     (player as HTMLElement).style.position = 'relative';
