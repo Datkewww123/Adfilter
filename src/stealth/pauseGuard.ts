@@ -37,6 +37,16 @@ export function installPauseGuard(win: Window = window): void {
       return;
     }
 
+    // Bỏ qua mọi cú click trong lúc đang chiếu/tua quảng cáo (.ad-showing / .ad-interrupting)
+    // để không nhận nhầm cú click nhầm vào màn hình đen là lệnh muốn Pause video chính
+    const playerEl = target.closest('#movie_player, .html5-video-player');
+    if (
+      playerEl?.classList?.contains('ad-showing') ||
+      playerEl?.classList?.contains('ad-interrupting')
+    ) {
+      return;
+    }
+
     // 1. Click trực tiếp vào nút Play/Pause
     if (target.closest('.ytp-play-button')) {
       markUserPauseGesture();
@@ -44,7 +54,6 @@ export function installPauseGuard(win: Window = window): void {
     }
 
     // 2. Click vào khung video: CHỈ tính là muốn Pause khi video ĐANG THẬT SỰ PHÁT
-    const playerEl = target.closest('#movie_player, .html5-video-player');
     if (playerEl || target.tagName === 'VIDEO') {
       const vid =
         target.tagName === 'VIDEO'

@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.2.2] - 2026-12-25
+
+### Fixed
+- **Sửa lỗi lỡ click vào màn hình đen lúc đang nạp/tua quảng cáo YouTube bị nhảy sang trang nhà quảng cáo (`src/stealth/adClickGuard.ts`, `src/stealth/defuser.ts`, `src/content/index.ts`, `src/stealth/visual-mask.ts`, `src/stealth/cosmetic.css`, `src/stealth/pauseGuard.ts`):**
+  - **Chốt chặn sự kiện click ở pha Capture (`0ms`):** Bổ sung `installAdClickGuard()` hấp thụ toàn bộ tương tác chuột/cảm ứng thật của người dùng (`e.isTrusted === true`) bên trong `#movie_player` khi đang ở trạng thái `.ad-showing` / `.ad-interrupting`, đồng thời giữ nguyên 100% các sự kiện tự động bấm nút `Skip Ads` (`e.isTrusted === false`).
+  - **Khóa `window.open` & thẻ `<a>` quảng cáo trên YouTube:** Chặn mọi lệnh mở tab mới tới các URL click-through quảng cáo (`googleadservices.com`, `doubleclick.net`, `googlesyndication.com`, `/pagead/aclk`) hoặc lệnh `window.open` phát sinh trong lúc `.ad-showing` và 600ms hậu quảng cáo; giữ nguyên hoàn toàn thao tác mở liên kết mô tả/chia sẻ khi xem video bình thường.
+  - **Khóa CSS xuyên phần tử con (`*`) & đồng bộ màn che đen:** Đổi `#__adfilter_visual_mask` sang `pointer-events: auto; cursor: default` kèm quy tắc CSS tự động ẩn màn che ngay `< 1ms` khi hết `.ad-showing` (`:not(.ad-showing):not(.ad-interrupting)`), và ép `pointer-events: none !important` lên toàn bộ phần tử con `.ytp-ad-player-overlay *`, `.ytp-ad-player-overlay-layout *`, `.ytp-ad-module *`, `.video-ads *`.
+  - **Bảo vệ tự động phát (`pauseGuard.ts`):** Bỏ qua các cú click nhầm trong lúc `.ad-showing` / `.ad-interrupting` để không bị nhận nhầm là người dùng muốn bấm Pause video chính.
+
 ## [3.2.1] - 2026-12-20
 
 ### Changed

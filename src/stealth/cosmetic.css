@@ -25,14 +25,45 @@
   pointer-events: none !important;
 }
 
-/* Ẩn lớp phủ quảng cáo video bằng opacity: 0 + pointer-events: none để mắt người dùng không thấy gì
- * nhưng vẫn giữ kích thước layout cho nút Skip bên trong (.ytp-ad-module / .ytp-ad-player-overlay-layout),
- * giúp getSkipButton() bấm xuyên cả cụm 2 quảng cáo (Ad 1 of 2 -> Ad 2 of 2) ngay tức khắc! */
+/* Giữ con trỏ mặc định khi đang che quảng cáo và tự tháo màn che ngay < 1ms khi hết .ad-showing */
+#movie_player.ad-showing,
+#movie_player.ad-interrupting {
+  cursor: default !important;
+}
+
+#movie_player:not(.ad-showing):not(.ad-interrupting) #__adfilter_visual_mask,
+.html5-video-player:not(.ad-showing):not(.ad-interrupting) #__adfilter_visual_mask {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Ẩn lớp phủ quảng cáo video và KHÓA CLICK toàn bộ phần tử con (*) bằng opacity: 0 + pointer-events: none
+ * để không nút/link con nào có thể bật lại pointer-events: auto gây nhảy sang trang quảng cáo,
+ * nhưng vẫn giữ kích thước layout cho nút Skip bên trong giúp getSkipButton() bấm xuyên cụm QC tức khắc! */
 #movie_player.ad-showing .ytp-ad-player-overlay,
+#movie_player.ad-showing .ytp-ad-player-overlay *,
 #movie_player.ad-showing .ytp-ad-player-overlay-layout,
+#movie_player.ad-showing .ytp-ad-player-overlay-layout *,
 #movie_player.ad-showing .ytp-ad-module,
+#movie_player.ad-showing .ytp-ad-module *,
+#movie_player.ad-showing .video-ads,
+#movie_player.ad-showing .video-ads *,
+#movie_player.ad-interrupting .ytp-ad-player-overlay,
+#movie_player.ad-interrupting .ytp-ad-player-overlay *,
+#movie_player.ad-interrupting .ytp-ad-player-overlay-layout,
+#movie_player.ad-interrupting .ytp-ad-player-overlay-layout *,
+#movie_player.ad-interrupting .ytp-ad-module,
+#movie_player.ad-interrupting .ytp-ad-module *,
+#movie_player.ad-interrupting .video-ads,
+#movie_player.ad-interrupting .video-ads *,
 .ytp-ad-player-overlay,
-.ytp-ad-player-overlay-layout {
+.ytp-ad-player-overlay *,
+.ytp-ad-player-overlay-layout,
+.ytp-ad-player-overlay-layout *,
+.ytp-ad-visit-advertiser-button,
+.ytp-ad-visit-advertiser-button *,
+#movie_player a[href*="googleadservices.com"],
+#movie_player a[href*="/pagead/aclk"] {
   opacity: 0 !important;
   pointer-events: none !important;
 }
