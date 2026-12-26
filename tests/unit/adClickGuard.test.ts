@@ -35,10 +35,15 @@ describe('adClickGuard — chặn click nhầm vào màn hình đen nhảy sang 
     expect(isAdClickthroughUrl('/pagead/aclk?sa=L', 'https://www.youtube.com/watch?v=123')).toBe(
       true,
     );
+    expect(isAdClickthroughUrl('/pagead/aclk?sa=L', 'about:blank')).toBe(true);
 
-    // Không chặn nhầm các link YouTube và link ngoài hợp lệ
+    // Không chặn nhầm các link YouTube, link ngoài hợp lệ, URL giả mạo tên miền hoặc URL hỏng cú pháp
     expect(isAdClickthroughUrl('https://www.youtube.com/watch?v=dQw4w9WgXcQ')).toBe(false);
     expect(isAdClickthroughUrl('https://github.com/Datkewww123/Adfilter')).toBe(false);
+    expect(isAdClickthroughUrl('https://googleadservices.com.example.org/watch')).toBe(false);
+    expect(isAdClickthroughUrl('https://example.org/?ref=googleadservices.com')).toBe(false);
+    expect(isAdClickthroughUrl('https://example.org/?next=doubleclick.net/pcs/click')).toBe(false);
+    expect(isAdClickthroughUrl('http://[::1')).toBe(false);
   });
 
   it('chặn đứng click thật (isTrusted=true) bên trong #movie_player khi đang .ad-showing', () => {

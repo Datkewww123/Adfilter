@@ -37,6 +37,18 @@ function hostMatches(hostname: string, domain: string): boolean {
   return h === domain || h.endsWith(`.${domain}`);
 }
 
+function tryParseUrl(rawUrl: string, baseHref: string): URL | null {
+  try {
+    return new URL(rawUrl, baseHref);
+  } catch {
+    try {
+      return new URL(rawUrl, 'https://www.youtube.com');
+    } catch {
+      return null;
+    }
+  }
+}
+
 /**
  * Kiểm tra xem URL đích có phải đường dẫn click-through quảng cáo của YouTube / Google Ads không.
  */
@@ -45,29 +57,22 @@ export function isAdClickthroughUrl(rawUrl: string, baseHref = 'https://www.yout
   const trimmed = rawUrl.trim();
   if (!trimmed) return false;
 
-  try {
-    const parsed = new URL(trimmed, baseHref);
-    if (AD_CLICKTHROUGH_HOSTS.some((d) => hostMatches(parsed.hostname, d))) {
-      return true;
-    }
-    const pathLower = parsed.pathname.toLowerCase();
-    if (
-      pathLower.includes('/pagead/aclk') ||
-      pathLower.includes('/pcs/click') ||
-      pathLower === '/aclk'
-    ) {
-      return true;
-    }
-    if (pathLower.startsWith('/pagead/') && parsed.search.toLowerCase().includes('adurl=')) {
-      return true;
-    }
-  } catch {
-    const lower = trimmed.toLowerCase();
-    return (
-      lower.includes('googleadservices.com') ||
-      lower.includes('doubleclick.net/pcs/click') ||
-      lower.includes('/pagead/aclk')
-    );
+  const parsed = tryParseUrl(trimmed, baseHref);
+  if (!parsed) return false;
+
+  if (AD_CLICKTHROUGH_HOSTS.some((d) => hostMatches(parsed.hostname, d))) {
+    return true;
+  }
+  const pathLower = parsed.pathname.toLowerCase();
+  if (
+    pathLower.includes('/pagead/aclk') ||
+    pathLower.includes('/pcs/click') ||
+    pathLower === '/aclk'
+  ) {
+    return true;
+  }
+  if (pathLower.startsWith('/pagead/') && parsed.search.toLowerCase().includes('adurl=')) {
+    return true;
   }
 
   return false;
