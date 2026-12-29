@@ -1,0 +1,12 @@
+<script>
+  fetch('https://api.github.com/repos/Datkewww123/Adfilter/releases/latest')
+    .then((r) => r.json())
+    .then((rel) => {
+      const chromeZip = rel.assets?.find((a) => a.name.includes('chromium') && a.name.endsWith('.zip'));
+      const firefoxZip = rel.assets?.find((a) => a.name.includes('firefox') && a.name.endsWith('.zip'));
+      if (rel.tag_name) document.getElementById('ver-badge').textContent = rel.tag_name;
+      if (chromeZip) document.getElementById('btn-chrome').href = chromeZip.browser_download_url;
+      if (firefoxZip) document.getElementById('btn-firefox').href = firefoxZip.browser_download_url;
+    })
+    .catch(() => {});
+</script>
