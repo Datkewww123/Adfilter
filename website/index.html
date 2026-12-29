@@ -1,12 +1,449 @@
-<script>
-  fetch('https://api.github.com/repos/Datkewww123/Adfilter/releases/latest')
-    .then((r) => r.json())
-    .then((rel) => {
-      const chromeZip = rel.assets?.find((a) => a.name.includes('chromium') && a.name.endsWith('.zip'));
-      const firefoxZip = rel.assets?.find((a) => a.name.includes('firefox') && a.name.endsWith('.zip'));
-      if (rel.tag_name) document.getElementById('ver-badge').textContent = rel.tag_name;
-      if (chromeZip) document.getElementById('btn-chrome').href = chromeZip.browser_download_url;
-      if (firefoxZip) document.getElementById('btn-firefox').href = firefoxZip.browser_download_url;
-    })
-    .catch(() => {});
-</script>
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AdFilter — Chặn quảng cáo gọn nhẹ cho trình duyệt</title>
+    <meta
+      name="description"
+      content="AdFilter là tiện ích Manifest V3 mã nguồn mở giúp chặn quảng cáo YouTube, popup trên web xem phim và web đọc truyện, chạy 100% cục bộ không thu thập dữ liệu."
+    />
+    <meta property="og:title" content="AdFilter — Chặn quảng cáo gọn nhẹ cho trình duyệt" />
+    <meta
+      property="og:description"
+      content="Chặn quảng cáo video, popup tự bật tab và banner che màn hình trên Chrome, Cốc Cốc, Edge, Brave và Firefox. Xử lý 100% trên máy của bạn."
+    />
+    <meta property="og:image" content="./assets/logo-300.png" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="./assets/icon32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="./index.html" aria-label="Trang chủ AdFilter">
+          <img src="./assets/icon32.png" alt="" width="28" height="28" />
+          <span>AdFilter</span>
+        </a>
+        <nav class="nav-links" aria-label="Điều hướng chính">
+          <a href="#tinh-nang">Tính năng</a>
+          <a href="#cai-dat">Cài đặt</a>
+          <a href="./privacy.html" class="hide-sm">Quyền riêng tư</a>
+          <a href="https://github.com/Datkewww123/Adfilter" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">Lướt web sạch quảng cáo, không bị làm phiền</h1>
+            <p class="hero-lead">
+              Tiện ích mã nguồn mở chuẩn Manifest V3 cho Chrome, Cốc Cốc, Edge, Brave và Firefox. Chặn quảng cáo đầu video, popup tự bật tab và banner che nội dung ngay trên máy của bạn.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn-primary"
+                id="btn-chrome"
+                href="https://github.com/Datkewww123/Adfilter/releases/latest"
+                rel="noopener noreferrer"
+              >
+                Tải cho Chrome, Cốc Cốc, Edge
+              </a>
+              <a
+                class="btn-secondary"
+                id="btn-firefox"
+                href="https://github.com/Datkewww123/Adfilter/releases/latest"
+                rel="noopener noreferrer"
+              >
+                Tải bản Firefox
+              </a>
+            </div>
+            <p class="hero-release">
+              <span class="version-pill">
+                <span class="version-dot" aria-hidden="true"></span>
+                <span>Bản mới nhất: <span id="ver-badge">v3.2.2</span></span>
+              </span>
+              <a href="https://github.com/Datkewww123/Adfilter/releases" target="_blank" rel="noopener noreferrer">
+                Xem lịch sử phát hành
+              </a>
+            </p>
+            <p class="hero-note">
+              Miễn phí, giấy phép MIT, không tài khoản và không gửi dữ liệu duyệt web ra ngoài.
+            </p>
+          </div>
+
+          <div
+            class="demo-stage"
+            id="demoStage"
+            data-protected="true"
+            aria-label="Mô phỏng tương tác AdFilter khi bật và tắt"
+          >
+            <div class="demo-chrome">
+              <div class="demo-tablist" role="tablist" aria-label="Chọn loại trang web minh họa">
+                <button
+                  type="button"
+                  class="demo-tab"
+                  role="tab"
+                  id="tab-youtube"
+                  aria-controls="panel-youtube"
+                  aria-selected="true"
+                  data-scenario="youtube"
+                >
+                  YouTube
+                </button>
+                <button
+                  type="button"
+                  class="demo-tab"
+                  role="tab"
+                  id="tab-movie"
+                  aria-controls="panel-movie"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-scenario="movie"
+                >
+                  Web phim
+                </button>
+                <button
+                  type="button"
+                  class="demo-tab"
+                  role="tab"
+                  id="tab-manga"
+                  aria-controls="panel-manga"
+                  aria-selected="false"
+                  tabindex="-1"
+                  data-scenario="manga"
+                >
+                  Web truyện
+                </button>
+              </div>
+              <button
+                type="button"
+                class="demo-shield-btn"
+                id="demoShieldToggle"
+                aria-pressed="true"
+              >
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="demoShieldToggleLabel">AdFilter: Bật</span>
+              </button>
+            </div>
+
+            <div class="demo-address">
+              <div class="demo-url" id="demoUrl">youtube.com/watch?v=dQw4w9WgXcQ</div>
+              <div class="demo-count" id="demoCount">Đã ẩn 2 quảng cáo</div>
+            </div>
+
+            <div class="demo-body">
+              <div class="demo-viewport">
+                <div
+                  class="scenario-panel is-active"
+                  id="panel-youtube"
+                  role="tabpanel"
+                  aria-labelledby="tab-youtube"
+                  data-panel="youtube"
+                >
+                  <div class="yt-player">
+                    <div class="yt-player-clean">
+                      <span class="yt-play-indicator">Đang phát video chính</span>
+                      <span class="yt-center-play" aria-hidden="true"></span>
+                      <div class="yt-timeline">
+                        <div class="yt-bar"><span class="yt-bar-fill"></span></div>
+                        <span class="yt-time">01:24 / 04:10</span>
+                      </div>
+                    </div>
+                    <div class="yt-ad-layer" aria-hidden="true">
+                      <span class="ad-chip">Quảng cáo đầu video</span>
+                      <span class="yt-ad-copy">Video quảng cáo 15 giây có thể tự mở tab mới khi bấm nhầm</span>
+                      <div class="yt-ad-footer">
+                        <span>Đang đếm ngược...</span>
+                        <span class="yt-skip-fake">Bỏ qua sau 5s</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="yt-meta">
+                    <p class="yt-title">Chuyển bài dưới 1 giây, giữ nguyên phím Space tạm dừng</p>
+                    <p class="yt-sub">Tự khóa thao tác click nhầm lên màn hình đen khi đang bỏ qua quảng cáo.</p>
+                  </div>
+                  <div class="ad-block-banner" aria-hidden="true">
+                    <span>Banner tài trợ dưới khung video</span>
+                    <span>Hiển thị</span>
+                  </div>
+                </div>
+
+                <div
+                  class="scenario-panel"
+                  id="panel-movie"
+                  role="tabpanel"
+                  aria-labelledby="tab-movie"
+                  data-panel="movie"
+                  hidden
+                >
+                  <div class="movie-frame">
+                    <span class="yt-play-indicator">Khung phát phim sạch</span>
+                    <span class="yt-center-play" aria-hidden="true"></span>
+                    <span class="movie-title">Tập 1 — Sẵn sàng xem ngay</span>
+                    <div class="movie-overlay-trap" aria-hidden="true">
+                      <span class="ad-chip">Lớp phủ bẫy click</span>
+                      <span>Bấm Play sẽ bị bật tab quảng cáo nhà cái và chèn video VAST đầu phim.</span>
+                    </div>
+                  </div>
+                  <div class="movie-ep-row">
+                    <span class="ep-pill is-now">Tập 1</span>
+                    <span class="ep-pill">Tập 2</span>
+                    <span class="ep-pill">Tập 3</span>
+                  </div>
+                  <div class="catfish-banner" aria-hidden="true">
+                    Banner cố định mép dưới che phụ đề phim
+                  </div>
+                </div>
+
+                <div
+                  class="scenario-panel"
+                  id="panel-manga"
+                  role="tabpanel"
+                  aria-labelledby="tab-manga"
+                  data-panel="manga"
+                  hidden
+                >
+                  <div class="manga-reader">
+                    <div class="manga-panel">
+                      <span class="manga-panel-title">Chương 42, trang 1</span>
+                      <span class="manga-bubble">Ảnh nét, cuộn mượt và copy chữ bình thường.</span>
+                    </div>
+                    <div class="manga-panel">
+                      <span class="manga-panel-title">Chương 42, trang 2</span>
+                      <span class="manga-bubble">Không mất ảnh nạp lười khi lướt nhanh.</span>
+                    </div>
+                    <div class="manga-modal-trap" aria-hidden="true">
+                      <strong>Hộp thoại bắt tắt trình chặn quảng cáo</strong>
+                      <span>Khóa cuộn màn hình và chặn chuột phải cho tới khi tắt extension.</span>
+                    </div>
+                  </div>
+                  <div class="ad-block-banner" aria-hidden="true">
+                    <span>Banner nhấp nháy dọc hai bên trang truyện</span>
+                    <span>Hiển thị</span>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="demo-popup-dock" aria-label="Bản xem trước bảng điều khiển AdFilter">
+                <div class="mini-popup-head">
+                  <span class="mini-popup-brand">
+                    <img src="./assets/icon32.png" alt="" width="18" height="18" />
+                    <span>AdFilter</span>
+                  </span>
+                  <span class="mini-badge" id="miniPopupBadge">Đang bảo vệ</span>
+                </div>
+
+                <div class="mini-site-card">
+                  <div>
+                    <div class="mini-domain" id="miniPopupDomain">youtube.com</div>
+                    <div class="mini-site-state" id="miniPopupSiteState">Đang bảo vệ</div>
+                  </div>
+                  <button type="button" class="mini-toggle" id="miniPopupToggle">Tạm dừng</button>
+                </div>
+
+                <div class="mini-status" id="miniPopupStatus">
+                  Đang theo dõi luồng phát. Chuyển bài nhanh dưới 1 giây.
+                </div>
+
+                <div class="mini-btn-row" aria-hidden="true">
+                  <span class="mini-btn-static">Chọn để xóa</span>
+                  <span class="mini-btn-static">Xuất nhật ký</span>
+                </div>
+                <span class="mini-btn-static" aria-hidden="true">Cài đặt Bộ lọc</span>
+
+                <p class="mini-caption">
+                  Thử bấm nút Tạm dừng để so sánh trang web trước và sau khi bật AdFilter.
+                </p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tinh-nang" aria-labelledby="features-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="features-heading">Xử lý đúng những phiền toái bạn gặp mỗi ngày</h2>
+            <p>
+              Mỗi lớp lọc được viết gọn cho đúng tình huống sử dụng thực tế, không làm chậm trang hay phá giao diện web bình thường.
+            </p>
+          </div>
+
+          <div class="capability-list">
+            <article class="capability-row">
+              <div class="capability-lead">
+                <h3>Xem YouTube liền mạch</h3>
+                <p class="capability-scope">Video thường, Shorts và Livestream</p>
+              </div>
+              <div class="capability-detail">
+                <p>
+                  Lớp lọc nạp ngay từ <code>document_start</code> để bỏ qua quảng cáo đầu/giữa video nhanh mà không làm chậm video chuyển tiếp sau đó.
+                </p>
+                <ul class="capability-points">
+                  <li>Chuyển video mới nhanh dưới 1 giây ở chế độ mặc định</li>
+                  <li>Khóa click nhầm trên màn hình đen chống nhảy sang trang quảng cáo</li>
+                  <li>Tự đưa Livestream về điểm đang phát trực tiếp, tôn trọng thao tác tua</li>
+                  <li>Giữ nguyên phím Space, click tạm dừng và âm lượng bạn đã đặt</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="capability-row">
+              <div class="capability-lead">
+                <h3>Đọc truyện và xem phim không bị cướp tab</h3>
+                <p class="capability-scope">Web xem phim, đọc truyện và tin tức</p>
+              </div>
+              <div class="capability-detail">
+                <p>
+                  Kết hợp quy tắc chặn mạng Declarative Net Request với bộ lọc phần tử để cắt popup, lớp phủ tàng hình và banner che nội dung trước khi chúng kịp hiện.
+                </p>
+                <ul class="capability-points">
+                  <li>Chặn popup và pop-under tự bật tab khi bấm Play hoặc đổi tập</li>
+                  <li>Loại bỏ quảng cáo video VAST/VPAID và overlay hiện lúc tạm dừng</li>
+                  <li>Ẩn banner cố định mép màn hình và vượt hộp thoại bắt tắt trình chặn</li>
+                  <li>Mở khóa chuột phải, copy chữ và bảo vệ cơ chế nạp ảnh lười</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="capability-row">
+              <div class="capability-lead">
+                <h3>Toàn quyền kiểm soát trên thanh công cụ</h3>
+                <p class="capability-scope">Tùy chỉnh riêng cho từng tên miền</p>
+              </div>
+              <div class="capability-detail">
+                <p>
+                  Mọi nút điều khiển đều nằm gọn trong cửa sổ popup. Bạn có thể tạm dừng trên trang ngân hàng hay xóa tay một banner lạ chỉ bằng một lần bấm chuột.
+                </p>
+                <ul class="capability-points">
+                  <li>Tạm dừng hoặc bật lại bảo vệ cho riêng tên miền đang mở</li>
+                  <li>Công cụ Chọn để xóa ẩn nhanh mọi phần tử phiền nhiễu còn sót</li>
+                  <li>Phím tắt khẩn cấp Alt + Shift + K tắt nhanh và trả tốc độ phát về 1x</li>
+                  <li>Hỗ trợ viết quy tắc lọc tùy chỉnh chuẩn cú pháp ABP/uBO</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-install" id="cai-dat" aria-labelledby="install-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="install-heading">Cài đặt trong 4 bước ngắn</h2>
+            <p>
+              Không cần phần mềm lập trình. Tải đúng file gói đóng gói cho trình duyệt của bạn và nạp vào trong khoảng 2 phút.
+            </p>
+          </div>
+
+          <ol class="steps-grid">
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">1</span>
+              <h3>Tải gói tiện ích</h3>
+              <p>
+                Bấm nút tải ở đầu trang để lấy file <code>adfilter-chromium-v*.zip</code>. Không dùng nút tải mã nguồn thô của GitHub.
+              </p>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">2</span>
+              <h3>Giải nén ra thư mục cố định</h3>
+              <p>
+                Giải nén file vừa tải vào nơi bạn không xóa (ví dụ <code>D:\AdFilter\</code>). Kiểm tra thấy file <code>manifest.json</code> nằm trực tiếp bên trong.
+              </p>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">3</span>
+              <h3>Mở trang quản lý tiện ích</h3>
+              <p>Bật công tắc <strong>Developer mode</strong> rồi chọn đúng địa chỉ trình duyệt của bạn:</p>
+              <div class="browser-url-list">
+                <code>chrome://extensions</code>
+                <code>coccoc://extensions</code>
+                <code>edge://extensions</code>
+                <code>brave://extensions</code>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">4</span>
+              <h3>Nạp thư mục và tải lại tab</h3>
+              <p>
+                Bấm <strong>Load unpacked</strong>, chọn thư mục đã giải nén, ghim biểu tượng AdFilter lên thanh công cụ và nhấn <code>F5</code> ở các tab đang mở.
+              </p>
+            </li>
+          </ol>
+
+          <div class="firefox-note">
+            <p>
+              <strong>Dùng Mozilla Firefox?</strong> Tải gói <code>adfilter-firefox-v*.zip</code>, mở <code>about:debugging#/runtime/this-firefox</code>, bấm <strong>Load Temporary Add-on</strong> rồi chọn trực tiếp file zip đó.
+            </p>
+            <a href="https://github.com/Datkewww123/Adfilter/blob/main/docs/notes/firefox-install.md" target="_blank" rel="noopener noreferrer">
+              Xem cách cài cố định trên Firefox
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-privacy" id="quyen-rieng-tu" aria-labelledby="privacy-heading">
+        <div class="container privacy-grid">
+          <div class="privacy-lead">
+            <h2 id="privacy-heading">Xử lý cục bộ 100% và mã nguồn mở</h2>
+            <p>
+              Trình chặn quảng cáo có quyền đọc trang web, nên minh bạch là yêu cầu bắt buộc. Toàn bộ mã nguồn của AdFilter công khai để bất kỳ ai cũng có thể kiểm tra trước khi cài.
+            </p>
+            <div class="privacy-actions">
+              <a class="btn-inverted" href="./privacy.html">Đọc chính sách quyền riêng tư</a>
+              <a
+                class="btn-ghost-light"
+                href="https://github.com/Datkewww123/Adfilter"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Xem mã nguồn trên GitHub
+              </a>
+            </div>
+          </div>
+
+          <ul class="privacy-facts">
+            <li>
+              <strong>Không thu thập dữ liệu cá nhân</strong>
+              <span>Không đọc hay gửi mật khẩu, cookie, lịch sử duyệt web hoặc số liệu thống kê (telemetry) về máy chủ bên ngoài.</span>
+            </li>
+            <li>
+              <strong>Không thực thi mã từ xa</strong>
+              <span>Chuẩn Manifest V3 chặt chẽ: không <code>eval()</code>, không tải JavaScript bên ngoài. Cài đặt và danh sách ngoại lệ chỉ lưu tại chỗ bằng <code>chrome.storage</code>.</span>
+            </li>
+            <li>
+              <strong>Tự động kiểm tra trên GitHub Actions</strong>
+              <span>Mỗi bản phát hành đều đi qua kiểm thử đơn vị, kiểm thử trình duyệt Playwright, quét bảo mật CodeQL và gắn mã băm <code>SHA256SUMS.txt</code>.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-brand">
+          <img src="./assets/icon32.png" alt="" width="22" height="22" />
+          <span>AdFilter</span>
+        </span>
+        <span>Giấy phép mã nguồn mở MIT</span>
+        <div class="footer-links">
+          <a href="https://github.com/Datkewww123/Adfilter/releases" target="_blank" rel="noopener noreferrer">Bản phát hành</a>
+          <a href="./privacy.html">Quyền riêng tư</a>
+          <a href="https://github.com/Datkewww123/Adfilter/issues" target="_blank" rel="noopener noreferrer">Báo lỗi</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

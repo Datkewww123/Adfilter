@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chính sách Quyền riêng tư — AdFilter</title>
+    <meta
+      name="description"
+      content="Chính sách quyền riêng tư song ngữ Anh/Việt của tiện ích AdFilter: xử lý 100% cục bộ, không thu thập dữ liệu người dùng, không chạy mã từ xa."
+    />
+    <link rel="icon" type="image/png" href="./assets/icon32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a class="brand" href="./index.html" aria-label="Trang chủ AdFilter">
+          <img src="./assets/icon32.png" alt="" width="28" height="28" />
+          <span>AdFilter</span>
+        </a>
+        <nav class="nav-links" aria-label="Điều hướng chính">
+          <a href="./index.html#tinh-nang">Tính năng</a>
+          <a href="./index.html#cai-dat">Cài đặt</a>
+          <a href="./privacy.html" aria-current="page">Quyền riêng tư</a>
+          <a href="https://github.com/Datkewww123/Adfilter" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="doc-main">
+      <div class="container">
+        <article class="doc-article">
+          <a class="doc-back" href="./index.html">Quay lại trang chủ AdFilter</a>
+          <h1>Privacy Policy / Chính sách Quyền riêng tư</h1>
+          <p class="doc-meta">
+            Effective Date: November 26, 2026 &nbsp;|&nbsp; Extension: AdFilter (Manifest V3)
+          </p>
+
+          <section id="english" aria-labelledby="en-heading">
+            <h2 id="en-heading">1. Summary (English — For Chrome Web Store Review)</h2>
+            <p class="doc-summary">
+              AdFilter does NOT collect, transmit, rent, sell, or store externally any personal information, browsing history, or user data.
+            </p>
+            <ol>
+              <li>
+                <strong>100% Local Processing:</strong> All network filtering (<code>declarativeNetRequest</code>), cosmetic element hiding, and pop-up protections execute strictly locally inside the user's browser.
+              </li>
+              <li>
+                <strong>Zero Data Collection:</strong> AdFilter does not collect personally identifiable information (PII), authentication credentials, cookies, financial data, keystrokes, or web browsing history. No analytics or telemetry data is transmitted from the published browser extension to any external server.
+              </li>
+              <li>
+                <strong>Local Browser Storage Only (<code>chrome.storage</code>):</strong> User preferences, whitelisted domains, and custom filter rules are stored exclusively on the user's own device via the browser's built-in <code>storage</code> API. Users can modify or clear these settings at any time.
+              </li>
+              <li>
+                <strong>Optional User-Configured Filter Lists:</strong> By default, AdFilter makes zero outbound network requests (<code>remoteFilterUrls</code> is empty <code>[]</code>). Only if a user manually enters a public <code>https://</code> filter list URL in the Options page will the browser fetch that plain-text rule list and compile it locally into declarative network and CSS rules (never executing remote code).
+              </li>
+              <li>
+                <strong>Open Source Transparency:</strong> The complete source code is publicly auditable at
+                <a href="https://github.com/Datkewww123/Adfilter" target="_blank" rel="noopener noreferrer">https://github.com/Datkewww123/Adfilter</a>.
+              </li>
+            </ol>
+          </section>
+
+          <hr class="doc-divider" />
+
+          <section id="vietnamese" aria-labelledby="vi-heading">
+            <h2 id="vi-heading">2. Chính sách Quyền riêng tư (Tiếng Việt)</h2>
+            <p class="doc-summary">
+              AdFilter cam kết KHÔNG thu thập, KHÔNG gửi đi, KHÔNG lưu trữ từ xa và KHÔNG chia sẻ bất kỳ dữ liệu cá nhân hay lịch sử duyệt web nào của người dùng.
+            </p>
+            <ol>
+              <li>
+                <strong>Xử lý cục bộ 100%:</strong> Toàn bộ quá trình chặn kết nối quảng cáo (<code>declarativeNetRequest</code>), ẩn phần tử quảng cáo và chống tự bật cửa sổ phụ đều diễn ra trực tiếp bên trong trình duyệt trên máy của bạn.
+              </li>
+              <li>
+                <strong>Không thu thập dữ liệu:</strong> Tiện ích phát hành chính thức không gửi bất kỳ dữ liệu thống kê (telemetry), cookie, mật khẩu hay địa chỉ trang web nào về máy chủ bên ngoài.
+              </li>
+              <li>
+                <strong>Lưu trữ cài đặt tại chỗ (<code>chrome.storage</code>):</strong> Danh sách trang web tạm dừng (whitelist) và quy tắc lọc tùy chỉnh chỉ nằm trên thiết bị của bạn và có thể xóa bất cứ lúc nào.
+              </li>
+              <li>
+                <strong>Danh sách lọc từ xa tùy chọn:</strong> Mặc định tiện ích không tự tải bất kỳ tệp từ xa nào (<code>remoteFilterUrls: []</code>). Chỉ khi bạn chủ động dán đường dẫn <code>https://</code> danh sách lọc văn bản vào trang Cài đặt, trình duyệt mới tải tệp văn bản đó về biên dịch thành quy tắc tĩnh cục bộ (tuyệt đối không tải hay chạy mã thực thi từ xa).
+              </li>
+            </ol>
+          </section>
+
+          <hr class="doc-divider" />
+
+          <section id="contact" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">3. Contact / Liên hệ</h2>
+            <p>
+              For privacy questions or security inquiries, please open an issue or contact the maintainer via
+              <a href="https://github.com/Datkewww123/Adfilter/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-brand">
+          <img src="./assets/icon32.png" alt="" width="22" height="22" />
+          <span>AdFilter</span>
+        </span>
+        <span>Giấy phép mã nguồn mở MIT</span>
+        <div class="footer-links">
+          <a href="./index.html">Trang chủ</a>
+          <a href="https://github.com/Datkewww123/Adfilter/releases" target="_blank" rel="noopener noreferrer">Bản phát hành</a>
+          <a href="https://github.com/Datkewww123/Adfilter" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
